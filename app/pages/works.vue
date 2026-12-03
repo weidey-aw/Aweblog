@@ -37,8 +37,12 @@ const projects: Project[] = [
 <template>
   <div class="page-enter">
     <div class="pb-8 pt-2">
-      <h1 class="text-3xl font-bold tracking-tight">作品集</h1>
-      <p class="mt-2 text-base text-muted">做过的东西，放在这里。</p>
+      <h1 class="text-3xl font-bold tracking-tight">
+        作品集
+      </h1>
+      <p class="mt-2 text-base text-muted">
+        做过的东西，放在这里。
+      </p>
     </div>
 
     <div class="grid gap-5 sm:grid-cols-2">
@@ -49,8 +53,13 @@ const projects: Project[] = [
         :class="p.wip ? 'opacity-60' : 'hover:border-accent'"
       >
         <div class="flex items-start justify-between gap-3">
-          <h2 class="font-semibold">{{ p.name }}</h2>
-          <span v-if="p.wip" class="shrink-0 rounded-full bg-accent-soft px-2 py-0.5 text-xs text-accent">进行中</span>
+          <h2 class="font-semibold">
+            {{ p.name }}
+          </h2>
+          <span
+            v-if="p.wip"
+            class="shrink-0 rounded-full bg-accent-soft px-2 py-0.5 text-xs text-accent"
+          >进行中</span>
           <NuxtLink
             v-else-if="p.link"
             :to="p.link"
@@ -59,12 +68,21 @@ const projects: Project[] = [
             class="shrink-0 text-muted transition-colors hover:text-accent"
             aria-label="查看项目"
           >
-            <UIcon name="i-lucide-external-link" class="h-4 w-4" />
+            <UIcon
+              name="i-lucide-external-link"
+              class="h-4 w-4"
+            />
           </NuxtLink>
         </div>
-        <p class="mt-2 flex-1 text-sm leading-relaxed text-muted">{{ p.desc }}</p>
+        <p class="mt-2 flex-1 text-sm leading-relaxed text-muted">
+          {{ p.desc }}
+        </p>
         <div class="mt-4 flex flex-wrap gap-1.5">
-          <span v-for="t in p.tags" :key="t" class="skill-pill">{{ t }}</span>
+          <span
+            v-for="t in p.tags"
+            :key="t"
+            class="skill-pill"
+          >{{ t }}</span>
         </div>
       </div>
     </div>

@@ -10,7 +10,8 @@ async function copy(value: string, label: string) {
   try {
     await navigator.clipboard.writeText(value)
     toast.add({ title: `${label} 已复制`, color: 'success' })
-  } catch {
+  }
+  catch {
     toast.add({ title: '复制失败，请手动选择', color: 'warning' })
   }
 }
@@ -19,8 +20,12 @@ async function copy(value: string, label: string) {
 <template>
   <div class="page-enter">
     <div class="pb-8 pt-2">
-      <h1 class="text-3xl font-bold tracking-tight">联系我</h1>
-      <p class="mt-2 text-base text-muted">随便哪个渠道都行，看到就会回。</p>
+      <h1 class="text-3xl font-bold tracking-tight">
+        联系我
+      </h1>
+      <p class="mt-2 text-base text-muted">
+        随便哪个渠道都行，看到就会回。
+      </p>
     </div>
 
     <div class="grid gap-4 sm:grid-cols-2">
@@ -30,11 +35,18 @@ async function copy(value: string, label: string) {
         class="flex items-center gap-4 rounded-xl border border-default p-4 transition-colors hover:border-accent"
       >
         <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent-soft">
-          <UIcon :name="c.icon" class="h-5 w-5 text-accent" />
+          <UIcon
+            :name="c.icon"
+            class="h-5 w-5 text-accent"
+          />
         </span>
         <div class="min-w-0 flex-1">
-          <p class="text-sm font-semibold">{{ c.label }}</p>
-          <p class="truncate text-sm text-muted">{{ c.value }}</p>
+          <p class="text-sm font-semibold">
+            {{ c.label }}
+          </p>
+          <p class="truncate text-sm text-muted">
+            {{ c.value }}
+          </p>
         </div>
         <div class="flex shrink-0 gap-1">
           <UButton

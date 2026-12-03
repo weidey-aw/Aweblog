@@ -20,7 +20,10 @@ const menuOpen = ref(false)
     <header class="sticky top-0 z-40 border-b border-default bg-default/85 backdrop-blur-md">
       <div class="mx-auto flex h-14 w-full max-w-5xl items-center justify-between px-4 sm:px-6">
         <!-- Logo -->
-        <NuxtLink to="/" class="flex items-center gap-2 font-semibold tracking-tight">
+        <NuxtLink
+          to="/"
+          class="flex items-center gap-2 font-semibold tracking-tight"
+        >
           <span class="text-accent text-lg">✦</span>
           <span>{{ SITE_NAME }}</span>
         </NuxtLink>
@@ -108,7 +111,10 @@ const menuOpen = ref(false)
             class="transition-colors hover:text-accent"
             aria-label="GitHub"
           >
-            <UIcon name="i-lucide-github" class="h-4 w-4" />
+            <UIcon
+              name="i-lucide-github"
+              class="h-4 w-4"
+            />
           </NuxtLink>
           <span>Nuxt 4 · Tailwind CSS v4</span>
         </div>
