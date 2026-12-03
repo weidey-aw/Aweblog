@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import avatarUrl from '~/assets/images/avatar.webp'
+
 useHead({
   title: formatPageTitle(),
   meta: [{ name: 'description', content: SITE_DESCRIPTION }],
@@ -47,91 +49,19 @@ const skills = [
         </div>
       </div>
 
-      <!-- Whale mascot -->
+      <!-- Avatar -->
       <div class="flex shrink-0 items-center justify-center sm:w-48">
-        <div
-          class="whale-float select-none"
-          aria-hidden="true"
-        >
-          <svg
-            width="120"
-            height="120"
-            viewBox="0 0 120 120"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <!-- body -->
-            <ellipse
-              cx="58"
-              cy="66"
-              rx="42"
-              ry="30"
-              fill="var(--accent)"
-              opacity="0.9"
-            />
-            <!-- tail -->
-            <path
-              d="M16 72 Q4 90 14 100 Q22 88 30 82 Q18 80 16 72Z"
-              fill="var(--accent)"
-              opacity="0.8"
-            />
-            <!-- belly -->
-            <ellipse
-              cx="62"
-              cy="72"
-              rx="28"
-              ry="18"
-              fill="white"
-              opacity="0.35"
-            />
-            <!-- eye -->
-            <circle
-              cx="78"
-              cy="58"
-              r="4"
-              fill="white"
-            />
-            <circle
-              cx="79.5"
-              cy="57"
-              r="2"
-              fill="#1a1a2e"
-            />
-            <!-- blush -->
-            <ellipse
-              cx="88"
-              cy="66"
-              rx="5"
-              ry="3"
-              fill="white"
-              opacity="0.4"
-            />
-            <!-- fin -->
-            <path
-              d="M55 36 Q60 20 72 28 Q66 40 58 42Z"
-              fill="var(--accent)"
-              opacity="0.7"
-            />
-            <!-- bubble -->
-            <circle
-              cx="98"
-              cy="40"
-              r="3"
-              stroke="var(--accent)"
-              stroke-width="1.5"
-              fill="none"
-              opacity="0.7"
-            />
-            <circle
-              cx="106"
-              cy="30"
-              r="2"
-              stroke="var(--accent)"
-              stroke-width="1.2"
-              fill="none"
-              opacity="0.5"
-            />
-          </svg>
+        <div class="avatar-halo avatar-float rounded-[38px] p-3">
+          <div class="avatar-frame h-32 w-32 sm:h-40 sm:w-40">
+            <img
+              :src="avatarUrl"
+              alt="weidey 的头像"
+              width="400"
+              height="400"
+              loading="eager"
+              decoding="async"
+            >
+          </div>
         </div>
       </div>
     </section>

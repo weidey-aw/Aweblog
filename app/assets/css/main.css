@@ -47,14 +47,41 @@ body {
   --accent-dark: hsl(var(--accent-h) var(--accent-s) 72%);
 }
 
-/* ── Whale float ─────────────────────────────────────────────── */
-@keyframes whale-float {
-  0%,100% { transform: translateY(0) rotate(-2deg); }
-  50%     { transform: translateY(-10px) rotate(2deg); }
+/* ── Avatar ──────────────────────────────────────────────────── */
+@keyframes avatar-float {
+  0%,100% { transform: translateY(0); }
+  50%     { transform: translateY(-6px); }
 }
-.whale-float {
-  animation: whale-float 4s ease-in-out infinite;
+.avatar-float {
+  animation: avatar-float 5s ease-in-out infinite;
   will-change: transform;
+}
+
+/* 外层柔光：跟随主题色，对应参考图里头像外面那圈淡色光晕 */
+.avatar-halo {
+  background-color: hsl(var(--accent-h) var(--accent-s) 62% / 0.1);
+}
+
+/* 渐变描边：原鲸鱼身上那层“跟着主题变色”，现在落在头像框上 */
+.avatar-frame {
+  padding: 3px;
+  border-radius: 26px;
+  background-image: linear-gradient(
+    145deg,
+    hsl(var(--accent-h) var(--accent-s) 82%),
+    var(--accent) 45%,
+    hsl(var(--accent-h) var(--accent-s) 44%)
+  );
+  box-shadow: 0 18px 40px -16px hsl(var(--accent-h) var(--accent-s) 40% / 0.45);
+}
+
+.avatar-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 23px;
+  object-fit: contain; /* 等比缩放，不裁剪 */
+  background-color: #fff;
 }
 
 /* ── Page-load entry (one moment, not per-section) ───────────── */
@@ -67,8 +94,8 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .whale-float { animation: none; }
-  .page-enter  { animation: none; }
+  .avatar-float { animation: none; }
+  .page-enter   { animation: none; }
 }
 
 /* ── Accent utilities ────────────────────────────────────────── */
