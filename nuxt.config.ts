@@ -21,8 +21,8 @@ export default defineNuxtConfig({
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: '个人网站 — Nuxt 4 + Nuxt UI v4 + Tailwind CSS v4 脚手架' },
-        { name: 'theme-color', content: '#10b981' },
+        { name: 'description', content: 'weidey 的个人网站 — 全栈开发者，作品集与联系方式。' },
+        { name: 'theme-color', content: '#3b82f6' },
       ],
     },
   },

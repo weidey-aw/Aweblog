@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "aweblog-dev",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--dir", "D:\\Code\\JAVA\\Aweblog", "dev"],
+      "port": 3000
+    }
+  ]
+}

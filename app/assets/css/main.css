@@ -1,12 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 @import "@nuxt/ui";
 
-/* 站点级全局样式（保持极简，业务样式请写在组件或页面里） */
+/* ── Global base ─────────────────────────────────────────────── */
 html {
   scroll-behavior: smooth;
+  font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
 }
 
 body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+/* ── Theme tokens: 蓝白(默认) / 紫 / 青 ───────────────────────── */
+:root,
+[data-theme="blue"] {
+  --accent-h: 217;
+  --accent-s: 91%;
+  --accent-l: 58%;
+  --accent:      hsl(var(--accent-h) var(--accent-s) var(--accent-l));
+  --accent-soft: hsl(var(--accent-h) var(--accent-s) 92%);
+  --accent-dark: hsl(var(--accent-h) var(--accent-s) 43%);
+}
+
+[data-theme="purple"] {
+  --accent-h: 258;
+  --accent-s: 70%;
+  --accent-l: 62%;
+  --accent:      hsl(var(--accent-h) var(--accent-s) var(--accent-l));
+  --accent-soft: hsl(var(--accent-h) var(--accent-s) 92%);
+  --accent-dark: hsl(var(--accent-h) var(--accent-s) 46%);
+}
+
+[data-theme="cyan"] {
+  --accent-h: 189;
+  --accent-s: 76%;
+  --accent-l: 42%;
+  --accent:      hsl(var(--accent-h) var(--accent-s) var(--accent-l));
+  --accent-soft: hsl(var(--accent-h) var(--accent-s) 90%);
+  --accent-dark: hsl(var(--accent-h) var(--accent-s) 30%);
+}
+
+.dark {
+  --accent-soft: hsl(var(--accent-h) var(--accent-s) 18%);
+  --accent-dark: hsl(var(--accent-h) var(--accent-s) 72%);
+}
+
+/* ── Whale float ─────────────────────────────────────────────── */
+@keyframes whale-float {
+  0%,100% { transform: translateY(0) rotate(-2deg); }
+  50%     { transform: translateY(-10px) rotate(2deg); }
+}
+.whale-float {
+  animation: whale-float 4s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* ── Page-load entry (one moment, not per-section) ───────────── */
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.page-enter {
+  animation: page-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whale-float { animation: none; }
+  .page-enter  { animation: none; }
+}
+
+/* ── Accent utilities ────────────────────────────────────────── */
+.text-accent    { color: var(--accent); }
+.bg-accent      { background-color: var(--accent); }
+.bg-accent-soft { background-color: var(--accent-soft); }
+.border-accent  { border-color: var(--accent); }
+
+/* ── Skill pill ──────────────────────────────────────────────── */
+.skill-pill {
+  display: inline-block;
+  padding: 0.2rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  background-color: var(--accent-soft);
+  color: var(--accent-dark);
+  line-height: 1.65;
+}
+
+/* ── Focus ring ──────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
