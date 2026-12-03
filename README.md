@@ -51,7 +51,7 @@
 | `pnpm dev` | 启动开发服务器 <http://localhost:3000> |
 | `pnpm build` | 生产构建（Node server 产物，`.output/`） |
 | `pnpm generate` | 生成纯静态站点到 `.output/public`（Pages 用这个） |
-| `pnpm preview` | 预览构建产物 |
+| `pnpm preview` | 预览 `pnpm build` 的 Node 产物（静态产物见下） |
 | `pnpm typecheck` | `nuxt typecheck`（vue-tsc，基于 `.nuxt/tsconfig.*`） |
 | `pnpm lint` / `pnpm lint:fix` | ESLint 检查 / 自动修复 |
 | `pnpm test` / `pnpm test:watch` | 运行 Vitest / 监听模式 |
@@ -65,6 +65,19 @@ pnpm typecheck
 pnpm test
 pnpm generate
 ```
+
+### 本地预览静态产物
+
+`pnpm preview` 走的是 `pnpm build` 的 Node 服务产物；要检查 GitHub Pages 实际收到的东西，
+用任意静态服务器指向 `.output/public`（默认 baseURL `/` 时）：
+
+```bash
+pnpm generate
+npx serve .output/public      # 打开 http://localhost:3000
+```
+
+若用 `NUXT_APP_BASE_URL=/Aweblog/` 生成，产物里的资源路径会带 `/Aweblog/` 前缀，
+必须挂在同样的子路径下访问（GitHub Pages 正是这样托管的），直接开根路径会 404。
 
 ## 环境变量
 
