@@ -153,6 +153,7 @@ app: { baseURL }
 | Actions 报 `pnpm: not found` | 用 `pnpm/action-setup`（已配置），本地版本由 `packageManager` 固定 |
 | `ERR_PNPM_IGNORED_BUILDS` | pnpm 12 默认拦截依赖的构建脚本；已在 `pnpm-workspace.yaml` 的 `allowBuilds` 放行 `esbuild`、`vue-demi` |
 | 首次部署 404 | Pages 发布有延迟（约 1 分钟），再刷新；确认 Pages 源为 GitHub Actions |
+| `Get Pages site failed ... Not Found` | 仓库还没有 Pages 站点：私有仓库需账户支持 Pages（Pro 及以上），免费账户请先把仓库改为 Public；workflow 已带 `enablement: true`，站点可自动创建，也可在 Settings → Pages → Source 选 GitHub Actions |
 
 ## 下一阶段（未实现，仅记录方向）
 
