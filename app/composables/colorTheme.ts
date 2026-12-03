@@ -31,7 +31,8 @@ export function useColorTheme() {
   }
 
   const cycle = () => {
-    const next = THEME_ORDER[(THEME_ORDER.indexOf(current.value) + 1) % THEME_ORDER.length]
+    const index = THEME_ORDER.indexOf(current.value)
+    const next = THEME_ORDER[(index + 1) % THEME_ORDER.length] ?? THEME_ORDER[0] ?? 'blue'
     apply(next)
   }
 
