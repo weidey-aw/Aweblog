@@ -62,6 +62,10 @@ jobs:
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
+        with:
+          # 首次部署时仓库还没启用 Pages，允许此步骤自动创建站点
+          # （私有仓库需要账户支持 Pages，否则仍需先在 Settings → Pages 手动开启）
+          enablement: true
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
