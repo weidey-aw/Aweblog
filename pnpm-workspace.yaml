@@ -1,0 +1,24 @@
+# pnpm settings (pnpm 12 moved these out of package.json's "pnpm" field)
+# https://pnpm.io/settings
+
+# Dependencies allowed to run install/build scripts:
+# - esbuild: verifies/installs the platform binary
+# - vue-demi: switches its entry points to the installed Vue version
+allowBuilds:
+  esbuild: true
+  vue-demi: true
+
+# Written automatically by pnpm: these versions are newer than the default
+# minimumReleaseAge window and were explicitly accepted.
+minimumReleaseAgeExclude:
+  - '@vue/compiler-core@3.5.47'
+  - '@vue/compiler-dom@3.5.47'
+  - '@vue/compiler-sfc@3.5.47'
+  - '@vue/compiler-ssr@3.5.47'
+  - '@vue/reactivity@3.5.47'
+  - '@vue/runtime-core@3.5.47'
+  - '@vue/runtime-dom@3.5.47'
+  - '@vue/server-renderer@3.5.47'
+  - '@vue/shared@3.5.47'
+  - vue-router@5.6.1
+  - vue@3.5.47
