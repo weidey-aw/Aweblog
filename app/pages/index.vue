@@ -31,7 +31,7 @@ const stack = [
 
       <p class="max-w-2xl text-base text-muted sm:text-lg">
         当前仓库只包含可运行的项目骨架：开发、构建、类型检查、代码检查与示例测试全部打通，
-        业务页面（作品集、管理后台、登录）留待后续阶段实现。
+        业务页面留待后续阶段实现。
       </p>
 
       <div class="flex flex-wrap items-center gap-3 pt-2">
