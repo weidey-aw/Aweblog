@@ -1,8 +1,9 @@
 <script setup lang="ts">
 const year = new Date().getFullYear()
-const { current, cycle, labels, init } = useColorTheme()
+const appearance = useAppearance()
 
-onMounted(init)
+// 读取外观设置并同步状态；首屏颜色已由 nuxt.config 注入的 boot 脚本提前写好，这里不会再跳色
+onMounted(appearance.init)
 
 const navItems = [
   { label: '首页', to: '/' },
@@ -10,8 +11,15 @@ const navItems = [
   { label: '联系', to: '/contact' },
 ]
 
-// Mobile menu
+// 手机端下拉菜单
 const menuOpen = ref(false)
+// 外观设置面板（配色 / 壁纸）
+const panelOpen = ref(false)
+
+function openPanel() {
+  menuOpen.value = false
+  panelOpen.value = true
+}
 </script>
 
 <template>
@@ -41,29 +49,21 @@ const menuOpen = ref(false)
             {{ item.label }}
           </UButton>
 
-          <!-- Theme cycle button -->
-          <UTooltip :text="`配色：${labels[current]}`">
-            <button
-              class="ml-1 flex h-8 w-8 items-center justify-center rounded-full border border-default text-xs font-semibold text-accent transition-colors hover:bg-accent-soft"
-              :aria-label="`切换配色，当前：${labels[current]}`"
-              @click="cycle"
-            >
-              {{ labels[current][0] }}
-            </button>
-          </UTooltip>
-          <UColorModeButton />
+          <!-- 外观设置入口 -->
+          <span class="ml-1 flex">
+            <AppearanceTrigger
+              :open="panelOpen"
+              @click="openPanel"
+            />
+          </span>
         </nav>
 
-        <!-- Mobile: color + dark + hamburger -->
+        <!-- Mobile: 外观设置 + 菜单 -->
         <div class="flex items-center gap-1 sm:hidden">
-          <button
-            class="flex h-8 w-8 items-center justify-center rounded-full border border-default text-xs font-semibold text-accent"
-            :aria-label="`配色：${labels[current]}`"
-            @click="cycle"
-          >
-            {{ labels[current][0] }}
-          </button>
-          <UColorModeButton />
+          <AppearanceTrigger
+            :open="panelOpen"
+            @click="openPanel"
+          />
           <UButton
             variant="ghost"
             color="neutral"
@@ -93,6 +93,9 @@ const menuOpen = ref(false)
         </nav>
       </transition>
     </header>
+
+    <!-- 外观设置面板：放在 header 外，避免 backdrop-blur 影响抽屉的 fixed 定位 -->
+    <AppearancePanel v-model:open="panelOpen" />
 
     <!-- ── Page content ───────────────────────────────────────── -->
     <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6 sm:py-14">
