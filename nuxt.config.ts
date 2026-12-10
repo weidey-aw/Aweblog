@@ -4,9 +4,9 @@ import { COLOR_MODE_STORAGE_KEY, DEFAULT_THEME, THEMES, THEME_BOOT_SCRIPT } from
 const baseURL = process.env.NUXT_APP_BASE_URL || '/'
 
 export default defineNuxtConfig({
-  // ESLint 校验已关闭（移除了 @nuxt/eslint 模块），恢复时加回 '@nuxt/eslint' 并还原 eslint.config.mjs
   modules: [
     '@nuxt/ui',
+    '@nuxt/eslint',
   ],
   devtools: { enabled: true },
 
